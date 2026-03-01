@@ -1,0 +1,21 @@
+CREATE DATABASE Employerr;
+USE Employerr;
+CREATE TABLE Employees(
+Emp_Id INT,
+Emp_Name VARCHAR(20),
+Emp_Grade CHAR(1),
+Emp_Salary INT
+);
+
+INSERT INTO Employees VALUES
+(1,'David','A',35000),
+(2,'Raj','B',25800),
+(3,'Vino','A',17600),
+(4,'Prabha','B',20000),
+(5,'Guru','A',15000);
+
+SELECT Emp_Grade, SUM(Emp_Salary) AS Total_Salary
+FROM Employees
+WHERE Emp_Salary >= 20000
+GROUP BY Emp_Grade
+ORDER BY Total_Salary;
